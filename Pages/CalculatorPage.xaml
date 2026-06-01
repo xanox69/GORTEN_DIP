@@ -1,0 +1,197 @@
+<Page x:Class="GORTEN.Pages.CalculatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Калькулятор"
+      Background="#1E1E1E">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ: ввод данных -->
+        <Border Grid.Column="0" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="20"
+                Margin="0,0,10,0">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" 
+                           Text="✏️ Введите данные" 
+                           FontSize="16" 
+                           FontWeight="SemiBold" 
+                           Foreground="#FFFFFF"
+                           Margin="0,0,0,20"/>
+
+                <!-- НМЦК -->
+                <Border Grid.Row="1" 
+                        Background="#2D2D30" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="НМЦК" 
+                                   FontSize="12" 
+                                   Foreground="#CCCCCC"
+                                   Margin="0,0,0,8"/>
+
+                        <TextBox Grid.Row="1" 
+                                 x:Name="txtNMCK" 
+                                 Style="{StaticResource ModernTextBox}"
+                                 TextChanged="OnTextChanged"
+                                 PreviewTextInput="OnPreviewTextInput"
+                                 FontSize="14"
+                                 FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Себестоимость -->
+                <Border Grid.Row="2" 
+                        Background="#2D2D30" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="Себестоимость" 
+                                   FontSize="12" 
+                                   Foreground="#CCCCCC"
+                                   Margin="0,0,0,8"/>
+
+                        <TextBox Grid.Row="1" 
+                                 x:Name="txtCost" 
+                                 Style="{StaticResource ModernTextBox}"
+                                 TextChanged="OnTextChanged"
+                                 PreviewTextInput="OnPreviewTextInput"
+                                 FontSize="14"
+                                 FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: результаты + полный отчёт -->
+        <Border Grid.Column="1" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="20">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" 
+                           Text="📊 Результаты расчета" 
+                           FontSize="16" 
+                           FontWeight="SemiBold" 
+                           Foreground="#FFFFFF"
+                           Margin="0,0,0,15"/>
+
+                <!-- Разница в рублях -->
+                <Border Grid.Row="1" 
+                        Background="#2D2D30" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,10"
+                        Cursor="IBeam">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="💰 Разница в рублях" 
+                                   FontSize="11" 
+                                   Foreground="#CCCCCC"/>
+
+                        <TextBlock Grid.Row="1" 
+                                   x:Name="lblDifferenceRub" 
+                                   Text="0 ₽"
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="#4CAF50">
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Маржинальность -->
+                <Border Grid.Row="2" 
+                        Background="#2D2D30" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,15"
+                        Cursor="IBeam">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="📈 Маржинальность" 
+                                   FontSize="11" 
+                                   Foreground="#CCCCCC"/>
+
+                        <TextBlock Grid.Row="1" 
+                                   x:Name="lblMargin" 
+                                   Text="0 %"
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="#2196F3">
+                            <TextBlock.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Копировать" Click="CopyMargin_Click"/>
+                                </ContextMenu>
+                            </TextBlock.ContextMenu>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Полный отчёт (простой текст, без кнопок) -->
+                <Border Grid.Row="3" 
+                        Background="#1E1E1E" 
+                        CornerRadius="8" 
+                        Padding="15">
+                    <StackPanel>
+                        <TextBox x:Name="txtFullReport" 
+                                 IsReadOnly="True"
+                                 Background="#1E1E1E"
+                                 BorderThickness="0"
+                                 Foreground="#BBBBBB"
+                                 FontSize="12"
+                                 FontFamily="Consolas"
+                                 TextWrapping="Wrap"
+                                 Cursor="IBeam"
+                                 Height="155"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

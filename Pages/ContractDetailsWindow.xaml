@@ -1,0 +1,137 @@
+﻿<Window x:Class="GORTEN.Pages.ContractDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="📋 Детальная информация о контракте"
+        Height="600" Width="500"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        Background="#1E1E1E"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="InfoLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,3"/>
+        </Style>
+
+        <Style x:Key="InfoValue" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Cursor" Value="IBeam"/>
+            <Setter Property="Padding" Value="0,0,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="15">
+            <!-- Заголовок -->
+            <TextBlock Text="📋 Информация о контракте" 
+                       FontSize="16" 
+                       FontWeight="SemiBold" 
+                       Foreground="#FFFFFF"
+                       Margin="0,0,0,15"/>
+
+            <!-- ID -->
+            <TextBlock Text="ID контракта" Style="{StaticResource InfoLabel}"/>
+            <TextBox x:Name="txtId" Style="{StaticResource InfoValue}" IsReadOnly="True"/>
+
+            <!-- Заказчик -->
+            <TextBlock Text="Заказчик" Style="{StaticResource InfoLabel}"/>
+            <TextBox x:Name="txtCustomerName" Style="{StaticResource InfoValue}" IsReadOnly="True" TextWrapping="Wrap"/>
+
+            <!-- Название тендера -->
+            <TextBlock Text="Название тендера" Style="{StaticResource InfoLabel}"/>
+            <TextBox x:Name="txtTenderName" Style="{StaticResource InfoValue}" IsReadOnly="True" TextWrapping="Wrap" FontWeight="SemiBold"/>
+
+            <!-- Статус контракта -->
+            <TextBlock Text="Статус" Style="{StaticResource InfoLabel}"/>
+            <Border CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="0,0,0,12">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="#666666"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusColor}" Value="Green">
+                                <Setter Property="Background" Value="#4CAF50"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding StatusColor}" Value="Red">
+                                <Setter Property="Background" Value="#F44336"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock x:Name="txtStatus" Foreground="White" FontSize="12"/>
+            </Border>
+
+            <!-- Сумма / НМЦК -->
+            <TextBlock Text="Сумма / НМЦК" Style="{StaticResource InfoLabel}"/>
+            <TextBox x:Name="txtAmount" Style="{StaticResource InfoValue}" IsReadOnly="True"/>
+
+            <!-- Ссылка -->
+            <TextBlock Text="Ссылка" Style="{StaticResource InfoLabel}"/>
+            <TextBox x:Name="txtLink" Style="{StaticResource InfoValue}" IsReadOnly="True" TextWrapping="Wrap" Cursor="Hand">
+                <TextBox.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="ApplicationCommands.Copy" CommandParameter="{Binding ElementName=txtLink}"/>
+                </TextBox.InputBindings>
+            </TextBox>
+
+            <!-- Блок для выигранного контракта -->
+            <StackPanel x:Name="pnlWon" Visibility="Visible">
+                <!-- Дата заключения -->
+                <TextBlock Text="Дата заключения" Style="{StaticResource InfoLabel}"/>
+                <TextBox x:Name="txtConclusionDate" Style="{StaticResource InfoValue}" IsReadOnly="True"/>
+
+                <!-- Срок исполнения -->
+                <TextBlock Text="Срок исполнения" Style="{StaticResource InfoLabel}"/>
+                <TextBox x:Name="txtExecutionDeadline" Style="{StaticResource InfoValue}" IsReadOnly="True"/>
+
+                <!-- Статус исполнения -->
+                <TextBlock Text="Статус исполнения" Style="{StaticResource InfoLabel}"/>
+                <Border CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="0,0,0,12">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#666666"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ExecStatusColor}" Value="Blue">
+                                    <Setter Property="Background" Value="#2196F3"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ExecStatusColor}" Value="Green">
+                                    <Setter Property="Background" Value="#4CAF50"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ExecStatusColor}" Value="Red">
+                                    <Setter Property="Background" Value="#F44336"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock x:Name="txtExecutionStatus" Foreground="White" FontSize="12"/>
+                </Border>
+            </StackPanel>
+
+            <!-- Блок для проигранного контракта -->
+            <StackPanel x:Name="pnlLost" Visibility="Collapsed">
+                <!-- Дата подачи заявки -->
+                <TextBlock Text="Дата подачи заявки" Style="{StaticResource InfoLabel}"/>
+                <TextBox x:Name="txtSubmissionDate" Style="{StaticResource InfoValue}" IsReadOnly="True"/>
+
+                <!-- Причина проигрыша -->
+                <TextBlock Text="Причина проигрыша" Style="{StaticResource InfoLabel}"/>
+                <TextBox x:Name="txtLossReason" Style="{StaticResource InfoValue}" IsReadOnly="True" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Кнопка закрытия -->
+            <Button Content="Закрыть" 
+                    Style="{StaticResource PrimaryButton}"
+                    Click="BtnClose_Click"
+                    Width="100"
+                    Height="32"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,5"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

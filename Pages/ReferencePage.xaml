@@ -1,0 +1,283 @@
+<Page x:Class="GORTEN.Pages.ReferencePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Справочная информация"
+      Background="#1E1E1E">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#2D2D30" 
+                CornerRadius="10" 
+                Padding="15,10"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="📚 Справочная информация" 
+                           FontSize="18" 
+                           FontWeight="SemiBold" 
+                           Foreground="#FFFFFF"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель поиска -->
+        <Border Grid.Row="1" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="15"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="🔍" 
+                           FontSize="16"
+                           VerticalAlignment="Center"
+                           Foreground="#CCCCCC"
+                           Margin="0,0,10,0"/>
+
+                <TextBox Grid.Column="1" 
+                         x:Name="txtSearch" 
+                         Style="{StaticResource ModernTextBox}"
+                         TextChanged="TxtSearch_TextChanged"
+                         Margin="0,0,10,0"
+                         Foreground="White"
+                         Background="#2D2D30"
+                         Tag="Введите текст для поиска..."/>
+
+                <Button Grid.Column="2" 
+                        Content="Найти" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnSearch_Click"
+                        Width="80"/>
+            </Grid>
+        </Border>
+
+        <!-- Контент -->
+        <Border Grid.Row="3" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <RichTextBox x:Name="rtbContent" 
+                             IsReadOnly="True"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Foreground="#FFFFFF"
+                             FontSize="13"
+                             FontFamily="Segoe UI">
+
+                    <RichTextBox.Resources>
+                        <Style TargetType="Paragraph">
+                            <Setter Property="Margin" Value="0,0,0,8"/>
+                        </Style>
+                        <Style TargetType="List">
+                            <Setter Property="Margin" Value="20,0,0,10"/>
+                            <Setter Property="MarkerStyle" Value="Disc"/>
+                        </Style>
+                    </RichTextBox.Resources>
+
+                    <FlowDocument>
+                        <!-- Заголовок документации -->
+                        <Paragraph TextAlignment="Center" Margin="0,0,0,25">
+                            <Run Text="📖 Руководство пользователя GORTEN" FontSize="20" FontWeight="Bold" Foreground="#007ACC"/>
+                        </Paragraph>
+
+                        <!-- Раздел 1: О системе -->
+                        <Paragraph FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="1. О системе GORTEN"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="GORTEN — это десктопное приложение для автоматизации формирования отчетности о работе индивидуального предпринимателя в сфере государственных закупок и тендеров. Система позволяет централизованно вести базы поставщиков и заказчиков, учитывать выигранные и проигранные контракты, управлять документацией и формировать аналитические отчеты."/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Основные модули системы:"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Управление поставщиками и заказчиками"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Учет контрактов (выигранные/проигранные)"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Управление документами (загрузка и выгрузка)"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Формирование отчетности с экспортом в Excel и PDF"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Система уведомлений о дедлайнах"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Справочная информация и калькулятор расчетов"/>
+                        </Paragraph>
+
+                        <!-- Раздел 2: Глоссарий -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="2. Глоссарий терминов"/>
+                        </Paragraph>
+
+                        <Paragraph>
+                            <Run Text="НМЦК" FontWeight="Bold" Foreground="#4CAF50"/> – Начальная (максимальная) цена контракта, установленная заказчиком.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Обеспечение заявки" FontWeight="Bold" Foreground="#4CAF50"/> – Сумма от 0.5% до 5% от НМЦК, которую участник блокирует на время торгов.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Обеспечение контракта" FontWeight="Bold" Foreground="#4CAF50"/> – Сумма от 5% до 30% от НМЦК, предоставляемая победителем после заключения контракта.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Поставщик" FontWeight="Bold" Foreground="#4CAF50"/> – Организация, поставляющая товары или оказывающая услуги.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Заказчик" FontWeight="Bold" Foreground="#4CAF50"/> – Организация, размещающая закупку и заключающая контракт.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Тендер" FontWeight="Bold" Foreground="#4CAF50"/> – Конкурентная процедура выбора лучшего предложения от поставщиков.
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Контракт" FontWeight="Bold" Foreground="#4CAF50"/> – Итоговый договор между заказчиком и поставщиком по результатам тендера.
+                        </Paragraph>
+
+                        <!-- Раздел 3: Поставщики -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="3. Работа с поставщиками"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="В разделе «Поставщики» можно добавлять, редактировать и удалять данные о контрагентах. Каждый поставщик включает следующие поля:"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Товарная группа и вид оборудования"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Наименование организации"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Сайт и контактная информация"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Статус (Производитель / Дилер)"/>
+                        </Paragraph>
+
+                        <!-- Раздел 4: Заказчики -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="4. Работа с заказчиками"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Раздел «Заказчики» содержит информацию об организациях, размещающих закупки. Карточка заказчика включает наименование, ИНН, контактное лицо и реквизиты."/>
+                        </Paragraph>
+
+                        <!-- Раздел 5: Контракты -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="5. Работа с контрактами"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="В разделе «Контракты» фиксируются все тендеры с указанием статуса:"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Выигранные – указывается сумма, дата заключения, срок исполнения и статус исполнения."/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Проигранные – указывается НМЦК, дата подачи заявки и причина проигрыша."/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Также можно добавить ссылку на контракт на торговой площадке."/>
+                        </Paragraph>
+
+                        <!-- Раздел 6: Документы -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="6. Управление документами"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Раздел позволяет загружать, хранить и выгружать файлы, связанные с конкретными поставщиками, заказчиками или контрактами. Поддерживаются форматы PDF, DOCX, JPG и другие."/>
+                        </Paragraph>
+
+                        <!-- Раздел 7: Отчетности -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="7. Отчетности"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="В разделе «Отчетности» (доступен только бухгалтеру) формируются аналитические отчеты:"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Статистика по статусам контрактов"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Динамика выигранных сумм по месяцам"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Итоговые показатели (количество выигранных и проигранных контрактов, общая сумма)"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Отчеты можно экспортировать в Excel и PDF."/>
+                        </Paragraph>
+
+                        <!-- Раздел 8: Калькулятор -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="8. Калькулятор расчетов"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Калькулятор позволяет рассчитать ключевые параметры участия в тендере:"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Обеспечение заявки"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Обеспечение контракта"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Итоговую цену предложения"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="▶ Рентабельность при заданной себестоимости"/>
+                        </Paragraph>
+
+                        <!-- Раздел 9: Уведомления -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="9. Уведомления"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="В правом верхнем углу главного окна расположен значок колокольчика 🔔. При появлении новых напоминаний (например, о приближающемся сроке исполнения контракта) на значке отображается красный бейдж с количеством непрочитанных уведомлений."/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="При клике на колокольчик открывается окно со списком всех уведомлений, где можно удалить ненужные записи."/>
+                        </Paragraph>
+
+                        <!-- Раздел 10: Управление пользователями -->
+                        <Paragraph Margin="0,15,0,0" FontSize="16" FontWeight="Bold" Foreground="#007ACC">
+                            <Run Text="10. Управление пользователями"/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Раздел доступен только для пользователей с ролью «Бухгалтер». Бухгалтер может добавлять, редактировать и удалять учетные записи сотрудников, а также назначать роли («Пользователь» или «Бухгалтер»)."/>
+                        </Paragraph>
+                        <Paragraph>
+                            <Run Text="Пароль нового пользователя задается при создании, при необходимости его можно сбросить до значения по умолчанию (123456)."/>
+                        </Paragraph>
+
+                        <!-- Футер -->
+                        <Paragraph Margin="0,25,0,0" TextAlignment="Right">
+                            <Run Text="© 2026 GORTEN. Все права защищены." FontSize="10" Foreground="#666666"/>
+                        </Paragraph>
+                    </FlowDocument>
+                </RichTextBox>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

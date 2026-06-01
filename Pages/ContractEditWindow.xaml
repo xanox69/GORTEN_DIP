@@ -1,0 +1,225 @@
+﻿<Window x:Class="GORTEN.Pages.ContractEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Контракт"
+        Height="650" Width="520"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        Background="#1E1E1E"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="FormLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="#E0E0E0"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernDatePicker" TargetType="DatePicker">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ModernTextBoxMultiline" TargetType="TextBox">
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#005A9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- 0: Заголовок -->
+                <RowDefinition Height="Auto"/>
+                <!-- 1: Заказчик (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 2: Заказчик (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 3: Название тендера (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 4: Название тендера (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 5: Сумма/НМЦК (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 6: Сумма/НМЦК (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 7: Статус (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 8: Статус (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 9: Ссылка (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 10: Ссылка (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 11: Блок для выигранного или проигранного -->
+                <RowDefinition Height="Auto"/>
+                <!-- 12: Кнопки -->
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок окна -->
+            <TextBlock Grid.Row="0" 
+                       x:Name="lblTitle"
+                       Text="➕ Добавление контракта"
+                       FontSize="16" 
+                       FontWeight="SemiBold" 
+                       Foreground="#FFFFFF"
+                       Margin="0,0,0,20"/>
+
+            <!-- Заказчик -->
+            <TextBlock Grid.Row="1" Text="Заказчик" Style="{StaticResource FormLabel}"/>
+            <ComboBox x:Name="cmbCustomer" 
+                      Grid.Row="2" 
+                      Style="{StaticResource ModernComboBox}"
+                      Margin="0,0,0,15"/>
+
+            <!-- Название тендера -->
+            <TextBlock Grid.Row="3" Text="Название тендера" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtTenderName" 
+                     Grid.Row="4" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Сумма / НМЦК -->
+            <TextBlock Grid.Row="5" Text="Сумма / НМЦК" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtAmount" 
+                     Grid.Row="6" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Статус -->
+            <TextBlock Grid.Row="7" Text="Статус" Style="{StaticResource FormLabel}"/>
+            <ComboBox x:Name="cmbStatus" 
+                      Grid.Row="8" 
+                      Style="{StaticResource ModernComboBox}"
+                      Margin="0,0,0,15"
+                      SelectionChanged="CmbStatus_SelectionChanged">
+                <ComboBoxItem Content="Выигран"/>
+                <ComboBoxItem Content="Проигран"/>
+            </ComboBox>
+
+            <!-- Ссылка -->
+            <TextBlock Grid.Row="9" Text="Ссылка" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtLink" 
+                     Grid.Row="10" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Блок для выигранного контракта -->
+            <StackPanel x:Name="pnlWon" Grid.Row="11" Visibility="Collapsed">
+                <TextBlock Text="Дата заключения" Style="{StaticResource FormLabel}"/>
+                <DatePicker x:Name="dpConclusionDate" 
+                            Style="{StaticResource ModernDatePicker}"
+                            Margin="0,0,0,10"/>
+
+                <TextBlock Text="Срок исполнения" Style="{StaticResource FormLabel}"/>
+                <DatePicker x:Name="dpExecutionDeadline" 
+                            Style="{StaticResource ModernDatePicker}"
+                            Margin="0,0,0,10"/>
+
+                <TextBlock Text="Статус исполнения" Style="{StaticResource FormLabel}"/>
+                <ComboBox x:Name="cmbExecutionStatus" Style="{StaticResource ModernComboBox}">
+                    <ComboBoxItem Content="В работе"/>
+                    <ComboBoxItem Content="Завершен"/>
+                    <ComboBoxItem Content="Просрочен"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Блок для проигранного контракта -->
+            <StackPanel x:Name="pnlLost" Grid.Row="11" Visibility="Collapsed">
+                <TextBlock Text="Дата подачи заявки" Style="{StaticResource FormLabel}"/>
+                <DatePicker x:Name="dpSubmissionDate" 
+                            Style="{StaticResource ModernDatePicker}"
+                            Margin="0,0,0,10"/>
+
+                <TextBlock Text="Причина проигрыша" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="txtLossReason" 
+                         Style="{StaticResource ModernTextBoxMultiline}"
+                         Margin="0,0,0,0"/>
+            </StackPanel>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="12" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Сохранить" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnSave_Click"
+                        Width="100"
+                        Margin="0,0,10,0"/>
+                <Button Content="Отмена" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnCancel_Click"
+                        Width="100"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,367 @@
+<Page x:Class="GORTEN.Pages.ContractsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:converters="clr-namespace:GORTEN.Converters"
+      Title="Контракты"
+      Background="#1E1E1E">
+
+    <Page.Resources>
+        <converters:StatusToVisibilityWonConverter x:Key="StatusToVisibilityWon"/>
+        <converters:StatusToVisibilityLostConverter x:Key="StatusToVisibilityLost"/>
+        <converters:StringToVisibilityConverter x:Key="StringToVisibility"/>
+
+        <Style x:Key="FilterComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,0"/>
+        </Style>
+
+        <Style x:Key="ContractCard" TargetType="Border">
+            <Setter Property="Background" Value="#252526"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,15,15"/>
+            <Setter Property="MinWidth" Value="280"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2D2D30"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопки -->
+        <Border Grid.Row="0" 
+                Background="#2D2D30" 
+                CornerRadius="10" 
+                Padding="15,10"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="📄 Контракты" 
+                           FontSize="18" 
+                           FontWeight="SemiBold" 
+                           Foreground="#FFFFFF"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="➕ Добавить" 
+                            Style="{StaticResource PrimaryButton}"
+                            Click="BtnAdd_Click"
+                            Margin="0,0,8,0"/>
+                    <Button Content="✏️ Редактировать" 
+                            Style="{StaticResource PrimaryButton}"
+                            Click="BtnEdit_Click"
+                            Margin="0,0,8,0"/>
+                    <Button Content="🗑️ Удалить" 
+                            Style="{StaticResource PrimaryButton}"
+                            Click="BtnDelete_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель фильтрации и поиска -->
+        <Border Grid.Row="1" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="15"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="🔍" 
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Foreground="#CCCCCC"
+                           Margin="0,0,10,0"/>
+
+                <TextBox Grid.Column="1" 
+                         x:Name="txtSearch" 
+                         Style="{StaticResource ModernTextBox}"
+                         TextChanged="TxtSearch_TextChanged"
+                         Margin="0,0,15,0"/>
+
+                <TextBlock Grid.Column="2" 
+                           Text="Статус:" 
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Foreground="#CCCCCC"
+                           Margin="0,0,10,0"/>
+
+                <ComboBox x:Name="cmbStatusFilter" 
+                          Grid.Column="3" 
+                          Width="120"
+                          Style="{StaticResource FilterComboBox}"
+                          SelectionChanged="FilterChanged"
+                          Margin="0,0,15,0">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="Выигран"/>
+                    <ComboBoxItem Content="Проигран"/>
+                </ComboBox>
+
+                <TextBlock Grid.Column="4" 
+                           Text="Исполнение:" 
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Foreground="#CCCCCC"
+                           Margin="0,0,10,0"/>
+
+                <ComboBox x:Name="cmbExecutionFilter" 
+                          Grid.Column="5" 
+                          Width="120"
+                          Style="{StaticResource FilterComboBox}"
+                          SelectionChanged="FilterChanged">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="В работе"/>
+                    <ComboBoxItem Content="Завершен"/>
+                    <ComboBoxItem Content="Просрочен"/>
+                </ComboBox>
+
+                <Button Grid.Column="6" 
+                        Content="🔄 Сбросить" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnResetFilters_Click"
+                        Width="90"
+                        Margin="15,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Счётчик контрактов -->
+        <Border Grid.Row="2" 
+                Background="#252526" 
+                CornerRadius="10" 
+                Padding="12,8"
+                Margin="0,0,0,15">
+            <WrapPanel HorizontalAlignment="Right">
+                <TextBlock x:Name="lblCount" 
+                           Text="Всего: 0" 
+                           Foreground="#CCCCCC" 
+                           FontSize="12"/>
+                <TextBlock x:Name="lblFilteredCount" 
+                           Text="" 
+                           Foreground="#007ACC" 
+                           FontSize="12"
+                           Margin="10,0,0,0"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Сетка карточек -->
+        <ScrollViewer Grid.Row="3" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="cardsItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" 
+                                     HorizontalAlignment="Stretch"
+                                     VerticalAlignment="Stretch"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ContractCard}"
+                                Tag="{Binding}"
+                                MouseLeftButtonDown="Card_MouseLeftButtonDown">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Верхняя строка: ID и статус -->
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" 
+                                               Text="{Binding Id, StringFormat='№ {0}'}" 
+                                               FontSize="12" 
+                                               Foreground="#888888"/>
+
+                                    <Border Grid.Column="2" 
+                                            CornerRadius="10" 
+                                            Padding="10,4" 
+                                            MinWidth="80">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Выигран">
+                                                        <Setter Property="Background" Value="#4CAF50"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Проигран">
+                                                        <Setter Property="Background" Value="#F44336"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding Status}" 
+                                                   Foreground="White" 
+                                                   FontSize="11" 
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Название тендера -->
+                                <TextBlock Grid.Row="1" 
+                                           Text="{Binding TenderName}" 
+                                           FontSize="15" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="#FFFFFF"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,8"/>
+
+                                <!-- Заказчик -->
+                                <TextBlock Grid.Row="2" 
+                                           Text="{Binding CustomerName}" 
+                                           FontSize="12" 
+                                           Foreground="#888888"
+                                           Margin="0,0,0,10"/>
+
+                                <!-- Детали -->
+                                <WrapPanel Grid.Row="3" Margin="0,0,0,8">
+                                    <Border Background="#3E3E42" 
+                                            CornerRadius="6" 
+                                            Padding="8,4" 
+                                            Margin="0,0,8,8">
+                                        <TextBlock FontSize="11" Foreground="#FFFFFF">
+                                            <Run Text="💰 "/>
+                                            <Run Text="{Binding Amount, StringFormat=N0}" FontWeight="SemiBold"/>
+                                            <Run Text=" ₽"/>
+                                        </TextBlock>
+                                    </Border>
+
+                                    <Border Background="#3E3E42" 
+                                            CornerRadius="6" 
+                                            Padding="8,4" 
+                                            Margin="0,0,8,8"
+                                            Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityWon}}">
+                                        <TextBlock FontSize="11" Foreground="#FFFFFF">
+                                            <Run Text="📅 "/>
+                                            <Run Text="{Binding ConclusionDate, StringFormat=dd.MM.yyyy}"/>
+                                        </TextBlock>
+                                    </Border>
+
+                                    <Border Background="#3E3E42" 
+                                            CornerRadius="6" 
+                                            Padding="8,4" 
+                                            Margin="0,0,8,8"
+                                            Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityWon}}">
+                                        <TextBlock FontSize="11" Foreground="#FFFFFF">
+                                            <Run Text="⚡ "/>
+                                            <Run Text="{Binding ExecutionDeadline, StringFormat=dd.MM.yyyy}"/>
+                                        </TextBlock>
+                                    </Border>
+
+                                    <Border CornerRadius="6" 
+                                            Padding="8,4" 
+                                            Margin="0,0,8,8"
+                                            Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityWon}}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ExecutionStatus}" Value="В работе">
+                                                        <Setter Property="Background" Value="#2196F3"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ExecutionStatus}" Value="Завершен">
+                                                        <Setter Property="Background" Value="#4CAF50"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ExecutionStatus}" Value="Просрочен">
+                                                        <Setter Property="Background" Value="#F44336"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ExecutionStatus}" Value="{x:Null}">
+                                                        <Setter Property="Background" Value="#666666"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding ExecutionStatus}" 
+                                                   FontSize="11" 
+                                                   Foreground="White"/>
+                                    </Border>
+
+                                    <Border Background="#3E3E42" 
+                                            CornerRadius="6" 
+                                            Padding="8,4" 
+                                            Margin="0,0,8,8"
+                                            Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityLost}}">
+                                        <TextBlock FontSize="11" Foreground="#FFFFFF">
+                                            <Run Text="📅 "/>
+                                            <Run Text="{Binding SubmissionDate, StringFormat=dd.MM.yyyy}"/>
+                                        </TextBlock>
+                                    </Border>
+                                </WrapPanel>
+
+                                <!-- Кнопка Подробнее -->
+                                <Button Grid.Row="4" 
+                                        Content="📋 Подробнее" 
+                                        Style="{StaticResource PrimaryButton}"
+                                        Width="120"
+                                        Height="28"
+                                        FontSize="11"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,8,0,8"
+                                        Click="BtnDetails_Click"
+                                        Tag="{Binding}"/>
+
+                                <!-- Ссылка -->
+                                <TextBlock Grid.Row="5" 
+                                           Text="{Binding Link}" 
+                                           FontSize="11" 
+                                           Foreground="#007ACC"
+                                           TextWrapping="Wrap"
+                                           Visibility="{Binding Link, Converter={StaticResource StringToVisibility}}"
+                                           Cursor="Hand"
+                                           MouseLeftButtonDown="OpenLink_Click"/>
+
+                                <!-- Причина проигрыша -->
+                                <TextBlock Grid.Row="6" 
+                                           Text="{Binding LossReason}" 
+                                           FontSize="11" 
+                                           Foreground="#F44336"
+                                           TextWrapping="Wrap"
+                                           Margin="0,8,0,0"
+                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityLost}}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

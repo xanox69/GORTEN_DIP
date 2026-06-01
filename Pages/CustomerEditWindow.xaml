@@ -1,0 +1,166 @@
+﻿<Window x:Class="GORTEN.Pages.CustomerEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказчик"
+        Height="630" Width="480"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        Background="#1E1E1E"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="FormLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ModernTextBoxMultiline" TargetType="TextBox">
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#005A9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- 0: Заголовок -->
+                <RowDefinition Height="Auto"/>
+                <!-- 1: Название (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 2: Название (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 3: ИНН (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 4: ИНН (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 5: Контактное лицо (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 6: Контактное лицо (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 7: Телефон (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 8: Телефон (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 9: Email (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 10: Email (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 11: Адрес (текст) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 12: Адрес (поле) -->
+                <RowDefinition Height="Auto"/>
+                <!-- 13: Кнопки -->
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок окна -->
+            <TextBlock Grid.Row="0" 
+                       x:Name="lblTitle"
+                       Text="➕ Добавление заказчика"
+                       FontSize="16" 
+                       FontWeight="SemiBold" 
+                       Foreground="#FFFFFF"
+                       Margin="0,0,0,20"/>
+
+            <!-- Название -->
+            <TextBlock Grid.Row="1" Text="Название *" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtName" 
+                     Grid.Row="2" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- ИНН -->
+            <TextBlock Grid.Row="3" Text="ИНН" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtInn" 
+                     Grid.Row="4" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Контактное лицо -->
+            <TextBlock Grid.Row="5" Text="Контактное лицо" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtContactPerson" 
+                     Grid.Row="6" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Телефон -->
+            <TextBlock Grid.Row="7" Text="Телефон" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtPhone" 
+                     Grid.Row="8" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Email -->
+            <TextBlock Grid.Row="9" Text="Email" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtEmail" 
+                     Grid.Row="10" 
+                     Style="{StaticResource ModernTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Адрес -->
+            <TextBlock Grid.Row="11" Text="Адрес" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtAddress" 
+                     Grid.Row="12" 
+                     Style="{StaticResource ModernTextBoxMultiline}"
+                     Margin="0,0,0,20"/>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Row="13" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,0">
+                <Button Content="Сохранить" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnSave_Click"
+                        Width="100"
+                        Margin="0,0,10,0"/>
+                <Button Content="Отмена" 
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnCancel_Click"
+                        Width="100"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

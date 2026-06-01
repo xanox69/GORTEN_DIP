@@ -1,0 +1,26 @@
+<Page x:Class="GORTEN.Pages.WelcomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#1E1E1E">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="GORTEN" 
+                       FontSize="48" 
+                       FontWeight="Bold" 
+                       Foreground="#007ACC"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Добро пожаловать!" 
+                       FontSize="24" 
+                       Foreground="#FFFFFF"
+                       HorizontalAlignment="Center"
+                       Margin="0,15,0,5"/>
+
+            <TextBlock Text="Выберите раздел в меню слева" 
+                       FontSize="14" 
+                       Foreground="#CCCCCC"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Page>
